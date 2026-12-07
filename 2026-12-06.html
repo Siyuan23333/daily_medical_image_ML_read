@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyRead 2026-12-06</title>
+<meta name="description" content="Daily digest of new machine learning and medical imaging papers for 2026-12-06">
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--muted:#6b6b66;--card:#ffffff;--line:#e4e4df;--accent:#2a5bd7;--chip:#eef1f8;--bone:#b8641e;--radiomics:#7a3ea0;--imaging:#2a5bd7;--ehr:#1f8a5b;--late:#9a6700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#e8e8e3;--muted:#9a9a93;--card:#1d1f25;--line:#2c2f37;--accent:#7fa3ff;--chip:#262a35;--bone:#e0945a;--radiomics:#c08ae0;--imaging:#7fa3ff;--ehr:#5fc48f;--late:#e0b24a}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#e8e8e3;--muted:#9a9a93;--card:#1d1f25;--line:#2c2f37;--accent:#7fa3ff;--chip:#262a35;--bone:#e0945a;--radiomics:#c08ae0;--imaging:#7fa3ff;--ehr:#5fc48f;--late:#e0b24a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+header h1{font-size:1.6rem;margin:0 0 4px}header .sub{color:var(--muted);font-size:.95rem}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px}nav{margin:10px 0 18px;font-size:.95rem}
+.headline{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.chip b{font-weight:600}
+.chip.cur{color:var(--accent);background:transparent;border:1px solid var(--accent)}
+.pill{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 7px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.pill::before{content:"\25CF";margin-right:4px;font-size:.6rem;vertical-align:1px}
+article.curated{border-left:3px solid var(--accent)}
+.toc .tools{float:right;font-size:.8rem;font-weight:400;color:var(--muted)}.toc .tools label{cursor:pointer}.toc .tools input{vertical-align:-2px;margin-right:4px}
+.only-curated .toc tr:not(.curated),.only-curated article:not(.curated),.only-curated .sec:not(.has-curated){display:none}
+h2{font-size:1.2rem;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+article h3{font-size:1.05rem;margin:0 0 6px;line-height:1.35}article h3 a{color:var(--fg);text-decoration:none}article h3 a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:.88rem;margin-bottom:8px}.meta span{margin-right:10px}.meta .venue b{font-weight:600;color:var(--fg)}abbr{text-decoration:none;border-bottom:1px dotted var(--muted);cursor:help}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;vertical-align:middle;margin-right:6px}
+.badge.bone{background:var(--bone)}.badge.radiomics{background:var(--radiomics)}.badge.imaging-ml{background:var(--imaging)}.badge.ehr-nlp{background:var(--ehr)}.badge.other{background:var(--muted)}
+.score{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--chip)}
+.tag.late{color:var(--late)}
+.links a{color:var(--accent);text-decoration:none;margin-right:12px;font-size:.9rem}
+details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.92rem}
+.dd{margin-top:8px;font-size:.95rem}.dd h4{margin:12px 0 4px;font-size:.9rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.dd ul{margin:0;padding-left:20px}
+footer{color:var(--muted);font-size:.85rem;margin-top:36px}
+.empty{color:var(--muted);font-style:italic}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0 0 22px}
+.toc h2{font-size:1.05rem;margin:0 0 4px;border:0;padding:0}.toc h3{font-size:.82rem;margin:14px 0 2px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.toc table{width:100%;border-collapse:collapse;font-size:.92rem}.toc td{padding:5px 6px 5px 0;border-top:1px solid var(--line);vertical-align:top}
+.toc td.venue{color:var(--muted);text-align:right;white-space:nowrap;padding-left:12px;width:1%}
+.toc td.venue .vn{display:inline-block;max-width:15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .dd{font-size:.72rem;color:var(--accent);margin-left:6px;white-space:nowrap}
+h2 .up{font-size:.75rem;font-weight:400;margin-left:10px;color:var(--accent);text-decoration:none}
+@media (max-width:520px){.toc td.venue{white-space:normal;max-width:38%}.toc td.venue .vn{max-width:9rem}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>DailyRead &middot; Sunday, 06 December 2026</h1>
+<div class="sub">1 relevant paper &middot; generated 2026-12-07 00:07 EST</div>
+<nav><a href="index.html">All days</a><a href="2026-12-05.html">&larr; 2026-12-05</a></nav>
+</header>
+<div class="headline">Today&#39;s single paper, &#34;From Registry to Bedside&#34;, sits at the intersection of clinical prediction modelling and digital workflow translation, reporting the GARY Score II for mortality after TAVI across 20,683 patients from 88 centres. Its most notable feature is the explicit attempt to move beyond derivation and validation into embedding the model in routine digital clinical workflows, and the inclusion of patient-reported health status among predictors, which distinguishes it from older surgical-era risk scores. For a radiomics and bone-focused reader, the paper is methodologically relevant as a template for registry-scale model development and deployment, but it carries no imaging, radiomic or bone-specific content, so nothing here speaks directly to musculoskeletal or texture-based work.</div>
+<div class="counts"><span class="chip"><b>0</b> Medical imaging ML</span><span class="chip"><b>0</b> Radiomics</span><span class="chip"><b>0</b> Bone and skeletal</span><span class="chip"><b>1</b> EHR and clinical NLP</span><span class="chip cur" title="Papers from the journals in your watch list"><b>1</b> from your journal list</span><span class="chip">sources failed: arxiv</span></div>
+
+<nav class="toc" id="contents"><h2>Contents<span class="tools"><label><input type="checkbox" id="only-curated">only journal list</label></span></h2>
+<div class="sec has-curated"><h3>EHR and clinical NLP (1)</h3>
+<table><tbody><tr class="curated"><td><a href="#doi-10-1038-s41746-026-03504-6">From Registry to Bedside: development, validation and digital workflow translation of the GARY Score II for mortality prediction after TAVI</a><a class="dd" href="#dd-doi-10-1038-s41746-026-03504-6">deep dive</a></td><td class="venue"><span class="vn" title="npj Digital Medicine">npj Digital Medicine</span> &middot; IF 15.1<span class="pill" title="On your curated journal list">journal list</span></td></tr></tbody></table></div>
+
+</nav>
+
+<section class="sec has-curated"><h2>Deep dives<a class="up" href="#contents">contents</a></h2>
+<article id="dd-doi-10-1038-s41746-026-03504-6" class="curated">
+<h3><a href="https://www.nature.com/articles/s41746-026-03504-6">From Registry to Bedside: development, validation and digital workflow translation of the GARY Score II for mortality prediction after TAVI</a></h3>
+<div class="meta"><span class="badge ehr-nlp">EHR and clinical NLP</span><span class="score">score 7</span>
+<span class="venue"><b>npj Digital Medicine</b> &middot; <abbr title="Journal Impact Factor 2024 (Clarivate JCR)">IF 15.1</abbr><span class="pill" title="On your curated journal list">journal list</span></span><span>2026-12-06</span><span>Zisiopoulou, Maria, Berkowitsch, Alexander, Seppelt, Philipp et al.</span></div>
+<p>Established TAVI risk scores were largely derived in surgical populations or earlier treatment eras, rarely include patient-reported health status, and are seldom embedded in routine digital clinical workflows. The authors analysed 20,683 patients from 88 centres who underwent TAVI between 2018 and 2022 in the German Aortic Valve Registry (GARY), randomly split 1:1 into derivation and validation cohorts. GARY Score II was derived by multivariable logistic regression using routine clinical variables plus the patient-reported EQ-5D index, and was translated into a decision-support application supporting manual entry and patient-specific data retrieval from an internal TAVI database, with planned automated provision from the hospital information system. Discrimination was moderate and stable (derivation AUC 0.775; validation AUC 0.745) and exceeded FRANCE-2, logiAKL and STS (AUC 0.649, 0.669 and 0.673), with adequate calibration and a decision-tree analysis defining four clinically interpretable risk categories. The work links registry evidence to point-of-care digital decision support and sets up a framework for prospective evaluation within the clinical TAVI workflow.</p>
+<div class="links"><a href="https://doi.org/10.1038/s41746-026-03504-6">DOI</a><a href="#doi-10-1038-s41746-026-03504-6">Summary</a></div>
+
+<details open><summary>Deep dive (from full text via springer-oa-api)</summary><div class="dd">
+<p>This study addresses the clinical need for contemporary, TAVI-specific risk stratification that outperforms surgical-era scores and can actually be used at the point of care. Using the German Aortic Valve Registry (GARY), the authors analyzed 20,683 transfemoral TAVI patients (2018–2022) from 88 centers, randomly split 1:1 into derivation (n=10,364) and validation (n=10,319) cohorts. A multivariable logistic regression with backward stepwise selection yielded ten independent predictors of in-hospital mortality, including age, BSA ≤1.6 m², urgency, NYHA IV, cardiogenic shock, circulatory support, indicated revascularization, respiratory insufficiency, chronic kidney disease, and—notably—the EQ-5D index as a patient-reported outcome. The GARY Score II achieved AUC 0.775 (derivation) and 0.745 (validation; DeLong p=0.304), with calibration slope 0.94 and Brier score 0.0129. It significantly outperformed FRANCE-2 (AUC 0.649), logiAKL (0.669), and STS (0.673) scores (all p&lt;0.01) and showed superior net benefit in decision curve analysis. A decision tree defined four risk categories with in-hospital mortality of 0.4%, 1.4%, 2.3%, and 7.1%, and 1-year adjusted HR up to 3.99. The genuinely new elements are the integration of a PROM into a TAVI mortality model and the translation into a verified clinical decision-support application (49 test cases concordant), though the model itself is a conventional regression and prospective clinical validation is only planned.</p>
+<h4>Datasets</h4><ul><li>German Aortic Valve Registry (GARY), 88 centers, 2018–2022, transfemoral TAVI, n=20,683; private registry; random 1:1 derivation (n=10,364) / validation (n=10,319)</li><li>49 independent patient test cases for technical verification of the application (not a clinical validation set)</li></ul><h4>Method</h4><ul><li>Multivariable logistic regression with backward stepwise selection (Wald criterion) on univariable-screened predictors (p≤0.05)</li><li>Ten predictors: age, BSA ≤1.6 m² (decision-tree-derived cutoff), urgency, NYHA IV, cardiogenic shock/decompensation, circulatory support, revascularization indicated, respiratory insufficiency, CKD, EQ-5D index (continuous)</li><li>Multiple imputation by chained equations (SPSS FCS) before model development; model applied unchanged to validation cohort without refitting</li><li>Decision tree analysis to define four score-based risk categories; Cox proportional hazards for 1-year mortality adjusted for procedure year and tricuspid insufficiency</li><li>Client-server decision-support application (web/mobile frontend, HTTPS/JSON backend, PID-based retrieval from internal TAVI database, PDF export); baselines: FRANCE-2, logiAKL (original GARY model), STS score</li></ul><h4>Validation</h4><ul><li>Internal random split only (derivation vs validation from same registry); no external or prospective validation (prospective randomized evaluation planned)</li><li>Discrimination by AUC with DeLong test; calibration slope and Brier score; decision curve analysis</li><li>Cox regression for 1-year mortality; TRIPOD reporting; no formal sample-size or optimism-correction analysis reported</li></ul><h4>Results</h4><ul><li>AUC 0.745 (95% CI 0.733–0.790) in validation vs 0.775 in derivation (DeLong p=0.304)</li><li>Validation AUC vs comparators: GARY II 0.745 vs logiAKL 0.669, STS 0.673, FRANCE-2 0.649 (all p&lt;0.01)</li><li>Calibration slope 0.94, Brier score 0.0129; slight overestimation at high predicted risk</li><li>In-hospital mortality by risk category: 0.4%, 1.4%, 2.3%, 7.1% (validation group 4 ~5.4% vs development ~7.7%)</li><li>1-year mortality adjusted HR vs low risk: 1.84 (1.62–2.07), 2.82 (2.42–3.28), 3.99 (3.48–4.57); all p&lt;0.001</li></ul><h4>Limitations</h4><ul><li>Observational registry data with residual confounding; internal split only, no external or prospective validation yet</li><li>Incremental contribution of EQ-5D was modest; model discrimination only moderate (AUC ~0.75)</li><li>Restricted to transfemoral TAVI; performance in alternative-access patients unknown; temporal drift in practice may degrade performance</li><li>Application currently relies on manual CSV transfer from hospital information system; security/penetration testing and clinical usability evaluation pending</li></ul>
+<h4>Availability</h4><p>Not stated (no code or data-sharing statement provided; registry data are governed by GARY and ethics approvals)</p>
+</div></details>
+
+</article>
+</section>
+<section class="sec has-curated"><h2>EHR and clinical NLP (1)<a class="up" href="#contents">contents</a></h2>
+<article id="doi-10-1038-s41746-026-03504-6" class="curated">
+<h3><a href="https://www.nature.com/articles/s41746-026-03504-6">From Registry to Bedside: development, validation and digital workflow translation of the GARY Score II for mortality prediction after TAVI</a></h3>
+<div class="meta"><span class="badge ehr-nlp">EHR and clinical NLP</span><span class="score">score 7</span>
+<span class="venue"><b>npj Digital Medicine</b> &middot; <abbr title="Journal Impact Factor 2024 (Clarivate JCR)">IF 15.1</abbr><span class="pill" title="On your curated journal list">journal list</span></span><span>2026-12-06</span><span>Zisiopoulou, Maria, Berkowitsch, Alexander, Seppelt, Philipp et al.</span></div>
+<p>Established TAVI risk scores were largely derived in surgical populations or earlier treatment eras, rarely include patient-reported health status, and are seldom embedded in routine digital clinical workflows. The authors analysed 20,683 patients from 88 centres who underwent TAVI between 2018 and 2022 in the German Aortic Valve Registry (GARY), randomly split 1:1 into derivation and validation cohorts. GARY Score II was derived by multivariable logistic regression using routine clinical variables plus the patient-reported EQ-5D index, and was translated into a decision-support application supporting manual entry and patient-specific data retrieval from an internal TAVI database, with planned automated provision from the hospital information system. Discrimination was moderate and stable (derivation AUC 0.775; validation AUC 0.745) and exceeded FRANCE-2, logiAKL and STS (AUC 0.649, 0.669 and 0.673), with adequate calibration and a decision-tree analysis defining four clinically interpretable risk categories. The work links registry evidence to point-of-care digital decision support and sets up a framework for prospective evaluation within the clinical TAVI workflow.</p>
+<div class="links"><a href="https://doi.org/10.1038/s41746-026-03504-6">DOI</a><a href="#dd-doi-10-1038-s41746-026-03504-6">Deep dive</a></div>
+
+</article>
+</section>
+<footer>Sources: arXiv, medRxiv, bioRxiv, PubMed, Crossref, Springer Nature API. Scores and summaries by deepseek-chat. Window 2026-12-05 12:16 to 2026-12-07 00:03 America/New_York.</footer>
+</main>
+<script>
+(function(){var cb=document.getElementById('only-curated');if(!cb)return;var k='dailyread.onlyCurated';
+function apply(on){document.body.classList.toggle('only-curated',on);cb.checked=on;try{localStorage.setItem(k,on?'1':'0')}catch(e){}}
+var saved=false;try{saved=localStorage.getItem(k)==='1'}catch(e){}
+cb.addEventListener('change',function(){apply(cb.checked)});if(saved)apply(true);})();
+</script>
+</body></html>
